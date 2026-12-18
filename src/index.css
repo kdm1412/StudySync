@@ -1,0 +1,141 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Warm paper light theme */
+    --background: 40 32% 93%;
+    --foreground: 0 0% 5%;
+
+    --card: 40 30% 97%;
+    --card-foreground: 0 0% 5%;
+
+    --popover: 40 30% 97%;
+    --popover-foreground: 0 0% 5%;
+
+    /* Primary is now black */
+    --primary: 0 0% 5%;
+    --primary-foreground: 40 30% 97%;
+
+    --secondary: 40 22% 89%;
+    --secondary-foreground: 0 0% 5%;
+
+    --muted: 40 22% 89%;
+    --muted-foreground: 0 0% 45%;
+
+    --accent: 40 22% 89%;
+    --accent-foreground: 0 0% 5%;
+
+    --destructive: 0 0% 5%;
+    --destructive-foreground: 40 30% 97%;
+
+    --border: 40 17% 82%;
+    --input: 40 17% 82%;
+    --ring: 0 0% 5%;
+
+    --radius: 0.25rem;
+
+    --sidebar-background: 40 32% 93%;
+    --sidebar-foreground: 0 0% 5%;
+    --sidebar-primary: 0 0% 5%;
+    --sidebar-primary-foreground: 40 30% 97%;
+    --sidebar-accent: 40 22% 89%;
+    --sidebar-accent-foreground: 0 0% 5%;
+    --sidebar-border: 40 17% 82%;
+    --sidebar-ring: 0 0% 5%;
+  }
+
+  .dark {
+    /* Near-black dark theme - minimal */
+    --background: 0 0% 5%;
+    --foreground: 40 20% 98%;
+
+    --card: 0 0% 7%;
+    --card-foreground: 40 20% 98%;
+
+    --popover: 0 0% 7%;
+    --popover-foreground: 40 20% 98%;
+
+    /* Primary is now paper white */
+    --primary: 40 20% 98%;
+    --primary-foreground: 0 0% 5%;
+
+    --secondary: 0 0% 15%;
+    --secondary-foreground: 40 20% 98%;
+
+    --muted: 0 0% 15%;
+    --muted-foreground: 40 10% 65%;
+
+    --accent: 0 0% 15%;
+    --accent-foreground: 40 20% 98%;
+
+    --destructive: 40 20% 98%;
+    --destructive-foreground: 0 0% 5%;
+
+    --border: 0 0% 20%;
+    --input: 0 0% 20%;
+    --ring: 40 20% 98%;
+
+    --sidebar-background: 0 0% 5%;
+    --sidebar-foreground: 40 20% 98%;
+    --sidebar-primary: 40 20% 98%;
+    --sidebar-primary-foreground: 0 0% 5%;
+    --sidebar-accent: 0 0% 15%;
+    --sidebar-accent-foreground: 40 20% 98%;
+    --sidebar-border: 0 0% 20%;
+    --sidebar-ring: 40 20% 98%;
+  }
+}
+
+@keyframes page-enter {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes hero-word-enter {
+  from { opacity: 0; transform: translateY(22px); filter: blur(5px); }
+  to { opacity: 1; transform: translateY(0); filter: blur(0); }
+}
+
+@keyframes card-enter {
+  from { opacity: 0; transform: translateY(16px) scale(.985); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@layer utilities {
+  .page-enter { animation: page-enter 520ms cubic-bezier(.2,.7,.2,1) both; }
+  .hero-word-enter { animation: hero-word-enter 700ms cubic-bezier(.2,.7,.2,1) both; }
+  .card-enter { animation: card-enter 520ms cubic-bezier(.2,.7,.2,1) both; }
+  @media (prefers-reduced-motion: reduce) {
+    .page-enter, .hero-word-enter, .card-enter { animation: none !important; }
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  }
+}
+
+/* Allow nested course grids and table containers to shrink on small screens. */
+@layer base {
+  .grid > *, main, section {
+    min-width: 0;
+  }
+  @media (max-width: 639px) {
+    input:not([type="range"]):not([type="checkbox"]), textarea, select {
+      font-size: 16px;
+    }
+    h1, h2, h3, p {
+      overflow-wrap: anywhere;
+    }
+  }
+}
