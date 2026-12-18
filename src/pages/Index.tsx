@@ -35,6 +35,7 @@ const Index = () => {
           <p className="mx-auto mb-8 max-w-2xl text-lg text-muted-foreground hero-word-enter [animation-delay:240ms]">
             Clear lessons and useful study materials from a senior who understands the subjects and the challenges you face. Learn at your own pace.
           </p>
+          <p className="mx-auto mb-6 max-w-2xl text-sm text-muted-foreground">StudySync is an online learning platform offering instructor-led courses, video lessons, and supporting study materials. Browse course details publicly; sign in is only needed to enroll and access lessons.</p>
           <Button size="lg" className="gap-2 hero-word-enter [animation-delay:340ms]" asChild>
             <Link to="/courses">
               Browse Courses <ArrowRight className="h-4 w-4" />
